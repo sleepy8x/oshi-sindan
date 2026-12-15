@@ -1,7 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { pageview } from "@vercel/analytics";
 import { HASHTAG, type OshiType } from "@/lib/shindan";
+
+/** シェア操作を /share/... という仮想ページの閲覧として記録する（無料プランでも集計できる） */
+function recordShare(path: string) {
+  pageview({ path, route: path });
+}
 
 export default function ShareButtons({ type }: { type: OshiType }) {
   const [copied, setCopied] = useState(false);
@@ -14,6 +20,7 @@ export default function ShareButtons({ type }: { type: OshiType }) {
   function shareToX() {
     const text = `私の推し活タイプは「${type.emoji}${type.name}」でした！\n${type.catchCopy}\n\n#${HASHTAG}`;
     const params = new URLSearchParams({ text, url: resultUrl() });
+    recordShare(`/share/x/${type.id}`);
     window.open(
       `https://x.com/intent/post?${params}`,
       "_blank",
@@ -24,6 +31,7 @@ export default function ShareButtons({ type }: { type: OshiType }) {
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(resultUrl());
+      recordShare(`/share/copy/${type.id}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
