@@ -176,7 +176,7 @@ export const QUESTIONS: Question[] = [
     text: "推しがSNSに意味深な一言を投稿した。どうする？",
     choices: [
       { text: "元ネタを探して考察を書く", type: "kousatsu" },
-      { text: "これは創作のネタになる…とメモ", type: "sousaku" },
+      { text: "推しの発言から創作して何かを作る", type: "sousaku" },
       { text: "意味は分からないけど元気そうでよかった", type: "mimamori" },
       { text: "すぐスクショして友達に共有", type: "fukyou" },
     ],
